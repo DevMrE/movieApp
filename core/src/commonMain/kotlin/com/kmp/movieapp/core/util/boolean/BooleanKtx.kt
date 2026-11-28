@@ -235,7 +235,6 @@ fun Float?.isLessThanOrEquals(compareValue: Float): Boolean {
 }
 
 
-
 /**
  * Returns the string itself if it's not null or blank, otherwise returns the provided alternative string.
  *

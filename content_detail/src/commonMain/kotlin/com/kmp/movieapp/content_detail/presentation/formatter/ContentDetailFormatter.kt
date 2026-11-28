@@ -13,12 +13,14 @@ internal fun UiContentDetail.toMetaInfoString() = buildAnnotatedString {
         append(formatedDate)
     }
 
-    if (runtime != null) {
-        append(" ${Constants.BULLET_POINT} ${runtime.toHourMinuteString()}")
-    }
+    if (runtime != null) append(" ${Constants.BULLET_POINT} ${runtime.toHourMinuteString()}")
 
-    genres?.toPrefixedString(transform = { it.name }, separator = " | ")
-        ?.let {
+    genres
+        ?.toPrefixedString(
+            transform = { it.name },
+            separator = " | ",
+            prefix = " ${Constants.BULLET_POINT} "
+        )?.let {
             append(it)
         }
 }

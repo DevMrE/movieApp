@@ -1,5 +1,8 @@
 package com.kmp.movieapp.core.util.string
 
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.contract
+
 fun String.clearInput() = this.trim().replace("\\s+".toRegex(), " ")
 
 inline fun <T> Iterable<T>?.toPrefixedString(
@@ -16,4 +19,13 @@ inline fun <T> Iterable<T>?.toPrefixedString(
         if (prefix.isNotEmpty()) append(prefix)
         append(list.joinToString(separator))
     }
+}
+
+@OptIn(ExperimentalContracts::class)
+fun String?.isNotNullOrEmpty(): Boolean {
+    contract {
+        returns(true) implies (this@isNotNullOrEmpty != null)
+    }
+
+    return !isNullOrEmpty()
 }

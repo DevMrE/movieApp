@@ -7,8 +7,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
-import com.kmp.movieapp.core.ui.theme.DarkColorScheme
-import com.kmp.movieapp.core.ui.theme.LightColorScheme
+import com.kmp.movieapp.core.ui.theme.DarkColors
+import com.kmp.movieapp.core.ui.theme.LightColors
 
 data class Gradient(
     val card: Brush = Brush.verticalGradient(
@@ -22,25 +22,25 @@ data class Gradient(
 
     val detailCardDarkMode: Brush = Brush.verticalGradient(
         colors = listOf(
-            DarkColorScheme.background.copy(alpha = 0.7f),
-            DarkColorScheme.background.copy(alpha = 0.7f),
-            DarkColorScheme.background.copy(alpha = 0.7f),
-            DarkColorScheme.background.copy(alpha = 0.7f),
-            DarkColorScheme.background.copy(alpha = 0.9f),
-            DarkColorScheme.background.copy(alpha = 1f),
-            DarkColorScheme.background.copy(alpha = 1f),
+            DarkColors.background.copy(alpha = 0.7f),
+            DarkColors.background.copy(alpha = 0.7f),
+            DarkColors.background.copy(alpha = 0.7f),
+            DarkColors.background.copy(alpha = 0.7f),
+            DarkColors.background.copy(alpha = 0.9f),
+            DarkColors.background.copy(alpha = 1f),
+            DarkColors.background.copy(alpha = 1f),
         )
     ),
 
     val detailCardLightMode: Brush = Brush.verticalGradient(
         colors = listOf(
-            LightColorScheme.background.copy(alpha = 0.1f),
-            LightColorScheme.background.copy(alpha = 0.2f),
-            LightColorScheme.background.copy(alpha = 0.3f),
-            LightColorScheme.background.copy(alpha = 0.5f),
-            LightColorScheme.background.copy(alpha = 0.8f),
-            LightColorScheme.background.copy(alpha = 1f),
-            LightColorScheme.background.copy(alpha = 1f),
+            LightColors.background.copy(alpha = 0.1f),
+            LightColors.background.copy(alpha = 0.2f),
+            LightColors.background.copy(alpha = 0.3f),
+            LightColors.background.copy(alpha = 0.5f),
+            LightColors.background.copy(alpha = 0.8f),
+            LightColors.background,
+            LightColors.background,
         ),
         tileMode = TileMode.Decal
     )

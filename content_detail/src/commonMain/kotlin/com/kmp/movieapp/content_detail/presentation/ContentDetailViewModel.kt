@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import com.kmp.movieapp.content_detail.domain.usecase.GetContentDetailUseCase
 import com.kmp.movieapp.content_detail.presentation.mapper.toUiData
 import com.kmp.movieapp.content_detail.presentation.model.UiContentDetailState
-import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmp.movieapp.core.util.logger.logI
+import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmp.movieapp.core.util.viewmodel.stateInEagerly
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,11 +20,11 @@ internal class ContentDetailViewModel(
     private val getContentDetailUseCase: GetContentDetailUseCase,
 ) : ViewModel() {
 
-    private val _uiState: MutableStateFlow<UiContentDetailState?> =
+    private val _uiState: MutableStateFlow<UiContentDetailState> =
         MutableStateFlow(value = UiContentDetailState(isLoading = true))
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val uiState: StateFlow<UiContentDetailState?> = _uiState
+    val uiState: StateFlow<UiContentDetailState> = _uiState
         .flatMapLatest {
             getContentDetailUseCase(
                 contentType = mediaCategory,
@@ -32,7 +32,7 @@ internal class ContentDetailViewModel(
             )
         }.map { data ->
             _uiState.updateAndGet {
-                data?.toUiData()
+                data.toUiData()
             }
         }.stateInEagerly(_uiState.value)
 
