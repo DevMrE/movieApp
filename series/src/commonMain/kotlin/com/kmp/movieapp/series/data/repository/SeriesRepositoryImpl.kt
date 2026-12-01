@@ -15,7 +15,7 @@ internal class SeriesRepositoryImpl(
     private val seriesService: SeriesService
 ) : SeriesRepository {
 
-    override suspend fun getPopularSeries(page: Int): Flow<List<Series>> = flow {
+    override fun getPopularSeries(page: Int): Flow<List<Series>> = flow {
         seriesService.fetchPopularSeries(page)
             .onSuccess { seriesResponses ->
                 seriesResponses.toSeriesList()
@@ -27,7 +27,7 @@ internal class SeriesRepositoryImpl(
             }
     }
 
-    override suspend fun getSerieForId(seriesId: Int): Flow<Series?> = flow {
+    override fun getSerieForId(seriesId: Int): Flow<Series?> = flow {
         seriesService.fetchSeriesForId(seriesId)
             .onSuccess { response ->
                 response.toSeries()

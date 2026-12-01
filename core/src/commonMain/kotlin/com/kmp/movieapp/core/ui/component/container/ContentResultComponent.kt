@@ -48,13 +48,13 @@ fun <T> ContentResultComponent(
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.background),
         state = lazyGridState,
-        contentPadding = PaddingValues(all = MaterialTheme.padding.defaultContentPadding),
+        contentPadding = PaddingValues(all = MaterialTheme.padding.medium),
         verticalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.padding.defaultContentPadding,
+            space = MaterialTheme.padding.medium,
             alignment = Alignment.Top
         ),
         horizontalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.padding.defaultContentPadding,
+            space = MaterialTheme.padding.medium,
             alignment = Alignment.CenterHorizontally
         ),
     ) {

@@ -16,11 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kmp.movieapp.components.topbar.component.TopAppBarComponent
 import com.kmp.movieapp.components.topbar.util.rememberTopBarConfig
-import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.AppTheme
+import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.search.presentation.SearchAction
 import com.kmp.movieapp.search.presentation.SearchTextField
 import com.kmp.movieapp.search.presentation.SearchViewModel
@@ -68,7 +69,7 @@ private fun SearchScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = MaterialTheme.padding.ten)
+            .padding(horizontal = MaterialTheme.padding.extraSmall)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -88,7 +89,7 @@ private fun SearchScreenContent(
                 onQueryChanged = {
                     onAction(SearchAction.OnSearchUpdated(it))
                 },
-                modifier = Modifier.padding(top = MaterialTheme.padding.thirtySix)
+                modifier = Modifier.padding(top = 36.dp)
             )
         }
 

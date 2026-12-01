@@ -23,7 +23,7 @@ internal fun BackButton(
     IconButton(
         modifier = modifier
             .systemBarsPadding()
-            .padding(start = MaterialTheme.padding.defaultContentPadding)
+            .padding(start = MaterialTheme.padding.medium)
             .background(
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
                 shape = MaterialTheme.shapes.extraLarge

@@ -28,7 +28,7 @@ internal fun TitleWithMetaInfos(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = MaterialTheme.padding.defaultContentPadding),
+            .padding(horizontal = MaterialTheme.padding.medium),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(
             space = MaterialTheme.padding.six,

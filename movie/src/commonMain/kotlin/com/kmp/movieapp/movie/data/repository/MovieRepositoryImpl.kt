@@ -16,7 +16,7 @@ internal class MovieRepositoryImpl(
     private val movieApiService: MovieApiService
 ) : MovieRepository {
 
-    override suspend fun getPopularMovies(page: Int): Flow<List<Movie>> = flow {
+    override fun getPopularMovies(page: Int): Flow<List<Movie>> = flow {
         movieApiService.fetchPopularMovies(page = page)
             .onSuccess { movieDtoList ->
                 movieDtoList.toPopularMovieList()
@@ -35,7 +35,7 @@ internal class MovieRepositoryImpl(
             }
     }
 
-    override suspend fun getMovieForId(movieId: Int): Flow<Movie?> = flow {
+    override fun getMovieForId(movieId: Int): Flow<Movie?> = flow {
         movieApiService.findMovieForId(movieId)
             .onSuccess { movieDto ->
                 movieDto.toMovie()
@@ -54,7 +54,7 @@ internal class MovieRepositoryImpl(
             }
     }
 
-    override suspend fun getDiscoveredMovies(page: Int): Flow<List<Movie>> = flow {
+    override fun getDiscoveredMovies(page: Int): Flow<List<Movie>> = flow {
         movieApiService.fetchDiscoveredMovies(page = page)
             .onSuccess { movieResponseList ->
                 movieResponseList.map { movieDto ->

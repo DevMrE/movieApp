@@ -12,7 +12,7 @@ class GetSearchedMediaUseCase(
     private val seriesRepository: SeriesRepository
 ) {
 
-    suspend operator fun invoke(page: Int, filterType: FilterType? = null) = combine(
+    operator fun invoke(page: Int, filterType: FilterType? = null) = combine(
         movieRepository.getDiscoveredMovies(page),
         seriesRepository.getPopularSeries(page)
     ) { movies, series ->

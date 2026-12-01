@@ -3,7 +3,6 @@ package com.kmp.movieapp.discover.presentation.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.captionBarPadding
@@ -51,19 +50,11 @@ internal fun DiscoverSectionComponent(
     ) {
         LazyColumn(
             modifier = Modifier
-                .captionBarPadding(),
+                .captionBarPadding()
+                .padding(top = MaterialTheme.padding.medium),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.thirty),
-            contentPadding = PaddingValues(vertical = MaterialTheme.padding.thirty)
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium),
         ) {
-//            item {
-//                Spacer(
-//                    Modifier//.systemBarsPadding()
-//                        .captionBarPadding()
-//                        .height(MaterialTheme.padding.defaultContentPadding)
-//                )
-//            }
-
             contentList?.forEach { section ->
                 when (section) {
                     is DiscoverSection.Trending ->
@@ -111,15 +102,14 @@ private fun LazyListScope.discoverSection(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = MaterialTheme.padding.defaultContentPadding),
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
 
                 Text(
                     text = stringResource(title),
+                    modifier = Modifier.padding(start = MaterialTheme.padding.medium),
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.style.styleable
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,32 +28,31 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun Synopsis(
     overview: String,
-    modifier: Modifier = Modifier,
 ) {
 
     Box(
-        modifier = Modifier.padding(MaterialTheme.padding.defaultContentPadding)
+        modifier = Modifier
+            .padding(MaterialTheme.padding.medium)
+            .styleable(style = cardStyle()),
     ) {
-        Card(
-            modifier = modifier.styleable(style = cardStyle())
-        ) {
-            Column(
-                modifier = Modifier.padding(MaterialTheme.padding.defaultContentPadding),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.defaultContentPadding)
-            ) {
-                Text(
-                    text = stringResource(Res.string.content_plot_title),
-                    color = MaterialTheme.vynoraColors.textPrimary,
-                    fontWeight = FontWeight.SemiBold,
-                    style = MaterialTheme.typography.titleSmall
-                )
 
-                ExpandableText(
-                    text = overview,
-                    color = MaterialTheme.vynoraColors.textSecondary,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
+        Column(
+            modifier = Modifier.padding(MaterialTheme.padding.medium),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)
+        ) {
+
+            Text(
+                text = stringResource(Res.string.content_plot_title),
+                fontWeight = FontWeight.Normal,
+                color = MaterialTheme.vynoraColors.textPrimary,
+                style = MaterialTheme.typography.titleSmall
+            )
+
+            ExpandableText(
+                text = overview,
+                color = MaterialTheme.vynoraColors.textSecondary,
+                style = MaterialTheme.typography.bodyMedium
+            )
         }
     }
 }

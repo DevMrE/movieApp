@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -17,9 +18,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 import com.kmp.movieapp.core.Res
 import com.kmp.movieapp.core.expand_text
 import com.kmp.movieapp.core.shrink_text
+import com.kmp.movieapp.core.ui.theme.AppTheme
 import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.vynoraColors
 import org.jetbrains.compose.resources.stringResource
@@ -40,13 +44,14 @@ fun ExpandableText(
 
     Column(
         modifier = modifier.animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.tiny)
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)
     ) {
         Text(
             text = text,
             maxLines = if (expanded) Int.MAX_VALUE else collapsedMaxLines,
             textAlign = textAlign,
             overflow = TextOverflow.Ellipsis,
+            color = color,
             onTextLayout = { hasOverflow = it.hasVisualOverflow },
             style = style
         )
@@ -59,6 +64,17 @@ fun ExpandableText(
                     expanded = !expanded
                 },
             )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ExpandableTextPreview() {
+    val text = LoremIpsum(100).values.firstOrNull() ?: ""
+    AppTheme {
+        Surface {
+            ExpandableText(text)
         }
     }
 }

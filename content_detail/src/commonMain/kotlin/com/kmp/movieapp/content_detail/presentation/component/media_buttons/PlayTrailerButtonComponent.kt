@@ -28,7 +28,7 @@ internal fun PlayTrailerButton(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.defaultContentPadding)
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_play_button),

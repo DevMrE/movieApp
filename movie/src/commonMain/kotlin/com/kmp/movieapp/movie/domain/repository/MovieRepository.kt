@@ -5,9 +5,9 @@ import kotlinx.coroutines.flow.Flow
 
 interface MovieRepository {
 
-    suspend fun getPopularMovies(page: Int = 1): Flow<List<Movie>>
+    fun getPopularMovies(page: Int = 1): Flow<List<Movie>>
 
-    suspend fun getMovieForId(movieId: Int): Flow<Movie?>
+    fun getMovieForId(movieId: Int): Flow<Movie?>
 
-    suspend fun getDiscoveredMovies(page: Int): Flow<List<Movie>>
+    fun getDiscoveredMovies(page: Int): Flow<List<Movie>>
 }

@@ -38,7 +38,7 @@ fun CustomSearchBar(
 
     OutlinedTextField(
         modifier = Modifier
-            .padding(horizontal = MaterialTheme.padding.defaultContentPadding)
+            .padding(horizontal = MaterialTheme.padding.medium)
             .styleable(
                 styleState,
             ) {

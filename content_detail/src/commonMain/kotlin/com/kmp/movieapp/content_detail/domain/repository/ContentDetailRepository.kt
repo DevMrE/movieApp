@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 internal interface ContentDetailRepository {
 
-    suspend fun getMovieDetail(contentId: Int): Flow<ContentDetail?>
+    fun getMovieDetail(contentId: Int): Flow<ContentDetail?>
 
-    suspend fun getSeriesDetail(contentId: Int): Flow<ContentDetail?>
+    fun getSeriesDetail(contentId: Int): Flow<ContentDetail?>
 }

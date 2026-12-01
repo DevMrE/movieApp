@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface SeriesRepository {
 
-    suspend fun getPopularSeries(page: Int = 1): Flow<List<Series>>
+    fun getPopularSeries(page: Int = 1): Flow<List<Series>>
 
-    suspend fun getSerieForId(seriesId: Int): Flow<Series?>
+    fun getSerieForId(seriesId: Int): Flow<Series?>
 }

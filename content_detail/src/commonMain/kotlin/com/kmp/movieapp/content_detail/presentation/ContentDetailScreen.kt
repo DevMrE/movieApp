@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
+import com.kmp.movieapp.content_detail.presentation.component.GenreChips
 import com.kmp.movieapp.content_detail.presentation.component.synopsis.Synopsis
 import com.kmp.movieapp.content_detail.presentation.component.title.ContentImage
 import com.kmp.movieapp.content_detail.presentation.component.title.TitleWithMetaInfos
@@ -29,7 +30,6 @@ import com.kmp.movieapp.content_detail.presentation.model.UiContentDetail
 import com.kmp.movieapp.core.ui.theme.AppTheme
 import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.vynoraColors
-import com.kmp.movieapp.core.util.boolean.isNotNullOrEmpty
 import com.kmp.movieapp.core.util.koin.koinComposableViewModel
 import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmpalette.extensions.network.rememberNetworkDominantColorState
@@ -96,7 +96,7 @@ private fun ContentDetail(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.vynoraColors.background),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.Start,
     ) {
         contentImageWithTitleArea(
             posterPath = posterPath,
@@ -106,6 +106,8 @@ private fun ContentDetail(
         ) {
             isLoading = it
         }
+
+        genre(genreList)
 
         synopsis(plot)
     }
@@ -131,7 +133,7 @@ private fun LazyListScope.contentImageWithTitleArea(
                 mediaInfo = metaInfo,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(bottom = MaterialTheme.padding.defaultContentPadding)
+                    .padding(bottom = MaterialTheme.padding.medium)
             )
         }
     }
@@ -140,13 +142,25 @@ private fun LazyListScope.contentImageWithTitleArea(
 private fun LazyListScope.synopsis(
     overview: String?
 ) {
+    if (overview.isNullOrEmpty()) return
+
     item {
-        if (overview.isNotNullOrEmpty()) {
-            Synopsis(overview = overview)
-        }
+        Synopsis(overview = overview)
     }
 }
 
+
+private fun LazyListScope.genre(
+    genres: List<UiGenre>?
+) {
+    genres ?: return
+    item {
+        GenreChips(
+            genres,
+            Modifier.padding(horizontal = MaterialTheme.padding.medium)
+        )
+    }
+}
 
 @Composable
 @PreviewLightDark

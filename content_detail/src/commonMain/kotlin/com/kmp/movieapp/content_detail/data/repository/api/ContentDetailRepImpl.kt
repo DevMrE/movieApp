@@ -15,7 +15,7 @@ internal class ContentDetailRepImpl(
     private val genreRepository: GenreRepository,
 ) : ContentDetailRepository {
 
-    override suspend fun getMovieDetail(contentId: Int): Flow<ContentDetail?> = combine(
+    override fun getMovieDetail(contentId: Int): Flow<ContentDetail?> = combine(
         movieRepository.getMovieForId(contentId),
         genreRepository.movieGenres
     ) { movie, genres ->
@@ -37,9 +37,9 @@ internal class ContentDetailRepImpl(
         )
     }
 
-    override suspend fun getSeriesDetail(contentId: Int): Flow<ContentDetail?> = combine(
+    override fun getSeriesDetail(contentId: Int): Flow<ContentDetail?> = combine(
         seriesRepository.getSerieForId(contentId),
-        genreRepository.movieGenres
+        genreRepository.seriesGenres
     )
     { series, genres ->
         val filteredGenres = series

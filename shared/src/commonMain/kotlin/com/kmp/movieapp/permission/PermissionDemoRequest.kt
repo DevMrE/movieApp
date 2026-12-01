@@ -60,7 +60,7 @@ internal fun PermissionDemoScreen() {
                 .padding(paddingValues)
                 .background(MaterialTheme.colorScheme.background)
                 .padding(MaterialTheme.padding.sixteen),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.defaultContentPadding)
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)
         ) {
             PermissionButton(
                 label = stringResource(Res.string.permission_camera),

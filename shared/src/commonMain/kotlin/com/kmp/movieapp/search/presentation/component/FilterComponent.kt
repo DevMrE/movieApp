@@ -34,7 +34,7 @@ fun FilterGenreComponent(
     Column(
         modifier = modifier
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = MaterialTheme.padding.defaultContentPadding),
+            .padding(horizontal = MaterialTheme.padding.medium),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.six),
         horizontalAlignment = Alignment.Start
     ) {

@@ -10,7 +10,7 @@ internal class GetContentDetailUseCase(
     private val contentDetailRepository: ContentDetailRepository
 ) {
 
-    suspend operator fun invoke(
+    operator fun invoke(
         contentType: MediaCategory,
         contentId: String
     ): Flow<ContentDetail?> {

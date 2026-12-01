@@ -1,7 +1,7 @@
 package com.kmp.movieapp.overview.domain.usecase
 
-import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmp.movieapp.core.util.logger.logI
+import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmp.movieapp.movie.domain.repository.MovieRepository
 import com.kmp.movieapp.overview.domain.model.OverViewMedia
 import com.kmp.movieapp.series.domain.repository.SeriesRepository
@@ -14,7 +14,7 @@ internal class LoadOverviewMediaList(
     private val seriesRepository: SeriesRepository,
 ) {
 
-    suspend operator fun invoke(
+    operator fun invoke(
         mediaCategory: MediaCategory,
         page: Int = 1
     ): Flow<List<OverViewMedia>> = when (mediaCategory) {

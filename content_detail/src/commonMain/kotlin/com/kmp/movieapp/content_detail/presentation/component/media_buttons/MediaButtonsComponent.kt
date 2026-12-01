@@ -17,7 +17,7 @@ internal fun LazyListScope.mediaButtons(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.defaultContentPadding)
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)
         ) {
             ShareButton(onShareClicked = onShareClicked)
         }
