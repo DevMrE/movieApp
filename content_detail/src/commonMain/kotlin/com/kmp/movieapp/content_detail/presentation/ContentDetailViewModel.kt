@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import com.kmp.movieapp.content_detail.domain.usecase.GetContentDetailUseCase
 import com.kmp.movieapp.content_detail.presentation.mapper.toUiData
 import com.kmp.movieapp.content_detail.presentation.model.UiContentDetailState
-import com.kmp.movieapp.core.util.logger.logI
 import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
 import com.kmp.movieapp.core.util.viewmodel.stateInEagerly
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,10 +34,4 @@ internal class ContentDetailViewModel(
                 data.toUiData()
             }
         }.stateInEagerly(_uiState.value)
-
-    override fun onCleared() {
-        logI<ContentDetailViewModel>("ViewModel cleared")
-        super.onCleared()
-        logI<ContentDetailViewModel>("ViewModel cleared")
-    }
 }
