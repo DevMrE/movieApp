@@ -209,7 +209,7 @@ fun <SuccessData, FallbackData> Result<SuccessData, FallbackData>.getOrNull(): S
  */
 inline fun <SuccessData, FallbackData> Result<SuccessData, FallbackData>.onCompletion(
     block: (SuccessData) -> Unit
-): Unit {
+) {
     if (this is Success) block(value)
     return
 }

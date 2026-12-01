@@ -1,10 +1,7 @@
-@file:OptIn(ExperimentalCoroutinesApi::class)
-
 package com.kmp.movieapp.device_operations.data.util
 
 import com.kmp.movieapp.device_operations.data.permission.PermissionState
 import com.kmp.movieapp.device_operations.domain.result.OperationResult
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow

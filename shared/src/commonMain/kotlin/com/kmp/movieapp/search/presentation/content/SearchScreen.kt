@@ -79,7 +79,7 @@ private fun SearchScreenContent(
             ),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.padding.twentyFive,
+            space = MaterialTheme.padding.extraBig,
             alignment = Alignment.Top
         )
     ) {

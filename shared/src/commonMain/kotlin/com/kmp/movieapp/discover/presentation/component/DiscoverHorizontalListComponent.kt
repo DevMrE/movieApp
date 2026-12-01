@@ -22,7 +22,7 @@ internal fun DiscoverHorizontalListComponent(
 ) {
     LazyRow(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraBig),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.big),
         contentPadding = PaddingValues(
             horizontal = MaterialTheme.padding.medium,
             vertical = MaterialTheme.padding.small

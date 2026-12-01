@@ -35,7 +35,6 @@ fun cardStyle(): Style {
 @PreviewLightDark
 @Composable
 private fun CardStylePreview() {
-    val styleState = rememberStyleState()
     AppTheme {
         Box(Modifier.fillMaxSize())
         Surface(
@@ -43,16 +42,6 @@ private fun CardStylePreview() {
                 .size(300.dp)
                 .styleable(style = cardStyle())
         ) {
-//            Card(
-//                modifier = Modifier
-//                    .size(300.dp)
-//                    .styleable(
-//                        styleState = styleState,
-//                        style = cardStyle()
-//                    )
-//            ) {
-//
-//            }
         }
     }
 }

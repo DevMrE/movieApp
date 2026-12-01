@@ -87,7 +87,7 @@ private fun SearchTextFieldPreview() {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
                 .padding(
-                    horizontal = MaterialTheme.padding.twelfth,
+                    horizontal = MaterialTheme.padding.medium,
                     vertical = 80.dp
                 )
         ) {

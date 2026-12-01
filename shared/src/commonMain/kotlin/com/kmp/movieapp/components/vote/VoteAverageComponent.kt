@@ -37,9 +37,9 @@ fun VoteAverageComponent(
             .height(IntrinsicSize.Max)
             .clip(shape = MaterialTheme.shapes.extraLargeIncreased)
             .background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f))
-            .padding(MaterialTheme.padding.six),
+            .padding(MaterialTheme.padding.tiny),
         horizontalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.padding.six,
+            space = MaterialTheme.padding.tiny,
             alignment = Alignment.CenterHorizontally
         ),
         verticalAlignment = Alignment.CenterVertically

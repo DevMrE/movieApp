@@ -1,4 +1,4 @@
-package com.kmp.movieapp.androidapp
+package com.kmp.movieapp
 
 import android.app.Application
 import com.kmp.movieapp.di.util.initModules

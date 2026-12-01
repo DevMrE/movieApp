@@ -19,19 +19,3 @@ class MovieCardPreviewData : PreviewParameterProvider<List<UiMediaCard>> {
             }
         )
 }
-
-class SeriesCardPreviewData : PreviewParameterProvider<List<UiMediaCard>> {
-    override val values: Sequence<List<UiMediaCard>>
-        get() = sequenceOf(
-            (0..100).map {
-                UiMediaCard(
-                    id = "",
-                    title = "Media $it",
-                    posterPath = null,
-                    backdropPath = null,
-                    voteAverage = 8.8,
-                    type = MediaCategory.SERIES
-                )
-            }
-        )
-}

@@ -31,10 +31,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.AppTheme
+import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.shared.Res
 import com.kmp.movieapp.shared.ic_arrow_left
 import org.jetbrains.compose.resources.vectorResource
@@ -138,7 +138,7 @@ private fun RowScope.PageTitle(title: String?) {
     Box(
         modifier = Modifier
             .alignBy(LastBaseline)
-            .padding(end = MaterialTheme.padding.sixteen),
+            .padding(end = MaterialTheme.padding.medium),
         contentAlignment = Alignment.BottomEnd
     ) {
         title?.let {
@@ -152,7 +152,7 @@ private fun RowScope.PageTitle(title: String?) {
     }
 }
 
-@PreviewScreenSizes
+@PreviewLightDark
 @Composable
 private fun TopAppBarComponentPreview() {
     AppTheme {

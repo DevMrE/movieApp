@@ -29,7 +29,7 @@ kotlin {
         }
     }
 
-    // Desktop - Windows + MacOS
+    // Desktop - Windows + macOS
     jvm()
 
     // iOS -> iPhone + iPad implementation

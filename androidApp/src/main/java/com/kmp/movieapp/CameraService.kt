@@ -1,4 +1,4 @@
-package com.kmp.movieapp.androidapp
+package com.kmp.movieapp
 
 import android.app.Service
 import android.content.Intent

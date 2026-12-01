@@ -16,8 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.AppTheme
+import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.search.presentation.model.filter.UiGenre
 import com.kmp.movieapp.shared.Res
 import com.kmp.movieapp.shared.filter_by_genre
@@ -35,7 +35,7 @@ fun FilterGenreComponent(
         modifier = modifier
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = MaterialTheme.padding.medium),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.six),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.tiny),
         horizontalAlignment = Alignment.Start
     ) {
 
@@ -48,7 +48,7 @@ fun FilterGenreComponent(
                 .fillMaxWidth()
                 .horizontalScroll(verticalScrollState),
             horizontalArrangement = Arrangement.spacedBy(
-                space = MaterialTheme.padding.six,
+                space = MaterialTheme.padding.small,
             ),
         ) {
             genres?.forEach { genre ->

@@ -59,7 +59,7 @@ internal fun PermissionDemoScreen() {
                 .fillMaxSize()
                 .padding(paddingValues)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(MaterialTheme.padding.sixteen),
+                .padding(MaterialTheme.padding.big),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)
         ) {
             PermissionButton(

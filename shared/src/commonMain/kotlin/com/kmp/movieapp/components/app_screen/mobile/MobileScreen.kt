@@ -9,10 +9,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.devmre.compose.navigation3.helper.koinNavigation
 import com.kmp.movieapp.components.bottombar.BottomBarComponent
 import com.kmp.movieapp.components.bottombar.navigation.BottomBarRoute
-import com.kmp.movieapp.components.topbar.util.TopBarConfig
-import com.kmp.movieapp.components.topbar.util.rememberTopBarConfig
-import com.kmp.movieapp.discover.presentation.navigation.DiscoverRoute
-import com.kmp.movieapp.search.presentation.navigation.SearchRoute
 import org.koin.compose.navigation3.koinEntryProvider
 import org.koin.core.annotation.KoinExperimentalAPI
 
@@ -21,17 +17,6 @@ import org.koin.core.annotation.KoinExperimentalAPI
 fun MobileScreen() {
     val navigator = koinNavigation<BottomBarRoute>()
     val entryProvider = koinEntryProvider<BottomBarRoute>()
-
-    val discoverConfig = rememberTopBarConfig<DiscoverRoute>()
-    val searchConfig = rememberTopBarConfig<SearchRoute>()
-    val profileConfig = rememberTopBarConfig<BottomBarRoute>()
-
-    val topBarConfig = when (navigator.backStack.lastOrNull()) {
-        is BottomBarRoute.DiscoverRoute -> discoverConfig
-        is BottomBarRoute.SearchRoute -> searchConfig
-        is BottomBarRoute.Profile -> profileConfig
-        else -> TopBarConfig()
-    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),

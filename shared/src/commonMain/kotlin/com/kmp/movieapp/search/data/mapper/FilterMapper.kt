@@ -10,7 +10,7 @@ internal fun Movie.toFilteredMovies() = FilteredContent(
     id = id,
     posterPath = image.posterPath,
     backdropPath = image.backdropPath,
-    voteAverage = voteAverage ?: 0.0,
+    voteAverage = voteAverage,
     type = MediaCategory.MOVIE,
 )
 

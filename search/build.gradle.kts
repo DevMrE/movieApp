@@ -26,7 +26,7 @@ kotlin {
         }
     }
 
-    // Desktop - Windows + MacOS
+    // Desktop - Windows + macOS
     jvm()
 
     // iOS -> iPhone + iPad implementation
@@ -67,8 +67,7 @@ kotlin {
     }
 }
 
-compose.resources(
-) {
+compose.resources {
     generateResClass = always
     packageOfResClass = "com.kmp.movieapp.search"
 }
