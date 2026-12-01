@@ -59,7 +59,7 @@ internal fun MovieResponse.toMovie() = Movie(
     metaData = MovieMetaData(
         adult = adult ?: false,
         releaseDate = releaseDate,
-        runtime = null
+        runtime = runtime
     ),
     voteAverage = voteAverage ?: 0.0,
     genres = genres?.toMovieGenres()

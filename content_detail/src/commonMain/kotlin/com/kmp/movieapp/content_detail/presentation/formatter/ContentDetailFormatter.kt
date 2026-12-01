@@ -19,8 +19,9 @@ internal fun UiContentDetail.toMetaInfoString() = buildAnnotatedString {
         ?.toPrefixedString(
             transform = { it },
             separator = " | ",
-            prefix = " ${Constants.BULLET_POINT} "
-        )?.let {
+            prefix = if (runtime != null || releaseDate != null) " ${Constants.BULLET_POINT} " else ""
+        )
+        ?.let {
             append(it)
         }
 }

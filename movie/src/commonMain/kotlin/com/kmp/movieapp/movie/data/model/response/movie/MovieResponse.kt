@@ -45,7 +45,7 @@ internal data class MovieResponse(
     @SerialName("revenue")
     val revenue: Long? = null,
     @SerialName("runtime")
-    val runtime: Int? = null,
+    val runtime: Long? = null,
     @SerialName("spoken_languages")
     val spokenLanguageResponses: List<SpokenLanguageResponse>? = null,
     @SerialName("status")

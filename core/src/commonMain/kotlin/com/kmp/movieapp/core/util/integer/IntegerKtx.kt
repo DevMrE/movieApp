@@ -1,6 +1,6 @@
 package com.kmp.movieapp.core.util.integer
 
-fun Int?.toHourMinuteString(): String {
+fun Long?.toHourMinuteString(): String {
     this ?: return "0m"
 
     val hours = this / 60

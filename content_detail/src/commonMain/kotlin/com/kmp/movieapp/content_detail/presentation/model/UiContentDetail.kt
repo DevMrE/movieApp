@@ -8,6 +8,6 @@ internal data class UiContentDetail(
     val posterPath: String,
     val videoThumbnail: String,
     val releaseDate: String?,
-    val runtime: Int?,
+    val runtime: Long?,
     val genres: List<UiGenre>?,
 )
