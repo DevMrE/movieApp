@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class GenreResponseDto(
     @SerialName("genres")
-    val genres: List<GenreDto>
+    val genres: List<GenreDto>? = null
 )

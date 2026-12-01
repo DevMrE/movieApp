@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class GenreDto(
     @SerialName("id")
-    val id: Long? = null,
+    val id: Int? = null,
     @SerialName("name")
     val name: String? = null
 )

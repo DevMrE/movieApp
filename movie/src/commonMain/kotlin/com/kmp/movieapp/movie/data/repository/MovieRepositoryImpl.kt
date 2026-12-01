@@ -4,8 +4,8 @@ import com.kmp.movieapp.core.network.model.ApiError
 import com.kmp.movieapp.core.network.util.onCompletion
 import com.kmp.movieapp.core.network.util.onError
 import com.kmp.movieapp.core.network.util.onSuccess
-import com.kmp.movieapp.genre.domain.repository.GenreRepository
 import com.kmp.movieapp.movie.data.mapper.toMovie
+import com.kmp.movieapp.movie.data.mapper.toPopularMovieList
 import com.kmp.movieapp.movie.data.service.MovieApiService
 import com.kmp.movieapp.movie.domain.model.Movie
 import com.kmp.movieapp.movie.domain.repository.MovieRepository
@@ -13,16 +13,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 internal class MovieRepositoryImpl(
-    private val movieApiService: MovieApiService,
-    private val genreRepository: GenreRepository
+    private val movieApiService: MovieApiService
 ) : MovieRepository {
 
     override suspend fun getPopularMovies(page: Int): Flow<List<Movie>> = flow {
         movieApiService.fetchPopularMovies(page = page)
             .onSuccess { movieDtoList ->
-                movieDtoList.map { movieDto ->
-                    movieDto.toMovie(genreRepository.movieGenres.value)
-                }
+                movieDtoList.toPopularMovieList()
             }
             .onError { error ->
                 when (error.value) {

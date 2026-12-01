@@ -17,7 +17,7 @@ internal fun UiContentDetail.toMetaInfoString() = buildAnnotatedString {
 
     genres
         ?.toPrefixedString(
-            transform = { it.name },
+            transform = { it },
             separator = " | ",
             prefix = " ${Constants.BULLET_POINT} "
         )?.let {

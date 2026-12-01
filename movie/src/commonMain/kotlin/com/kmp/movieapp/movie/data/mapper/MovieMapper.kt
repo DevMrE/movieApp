@@ -2,13 +2,11 @@ package com.kmp.movieapp.movie.data.mapper
 
 import com.kmp.movieapp.core.network.url.UrlHelper
 import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
-import com.kmp.movieapp.core.util.boolean.isTrue
-import com.kmp.movieapp.genre.domain.model.Genre
 import com.kmp.movieapp.movie.data.model.response.discover.FilterMovieResponse
 import com.kmp.movieapp.movie.data.model.response.movie.MovieResponse
 import com.kmp.movieapp.movie.data.model.response.popular_movie.PopularMovieResponse
+import com.kmp.movieapp.movie.data.repository.MovieRepositoryImpl
 import com.kmp.movieapp.movie.domain.model.Movie
-import com.kmp.movieapp.movie.domain.model.MovieGenre
 import com.kmp.movieapp.movie.domain.model.MovieImage
 import com.kmp.movieapp.movie.domain.model.MovieInfo
 import com.kmp.movieapp.movie.domain.model.MovieMetaData
@@ -28,7 +26,7 @@ internal fun PopularMovieResponse.toMovieInfo() = MovieInfo(
  * Mapper for transforming an [PopularMovieResponse] into
  * [Movie]
  */
-internal fun PopularMovieResponse.toMovie(genre: List<Genre>) =
+private fun PopularMovieResponse.toMovie() =
     Movie(
         id = id ?: 0,
         info = toMovieInfo(),
@@ -38,13 +36,17 @@ internal fun PopularMovieResponse.toMovie(genre: List<Genre>) =
             runtime = null
         ),
         image = toMovieImage(),
-        genres = genre
-            .filter { g -> genreIds?.contains(g.id).isTrue }
-            .map { currentGenre ->
-                MovieGenre(currentGenre.name)
-            },
         voteAverage = voteAverage ?: 0.0,
     )
+
+/**
+ * Mapper for transforming a List of [PopularMovieResponse] into
+ * List of [Movie]
+ */
+context(_: MovieRepositoryImpl)
+internal fun List<PopularMovieResponse>.toPopularMovieList() = map {
+    it.toMovie()
+}
 
 /**
  * Mapper for transforming an [MovieResponse] into

@@ -1,5 +1,8 @@
 package com.kmp.movieapp.core.util.boolean
 
+import kotlin.contracts.ExperimentalContracts
+import kotlin.contracts.contract
+
 /**
  * Checks if the nullable Int is greater than the specified value.
  *
@@ -254,12 +257,21 @@ fun Float?.isLessThanOrEquals(compareValue: Float): Boolean {
  * ```
  */
 fun String?.orIfEmpty(otherwise: String?): String? {
-    if (this == null || this.isBlank()) {
+    if (this.isNullOrEmpty()) {
         return otherwise
     }
     return this
 }
 
+
+@OptIn(ExperimentalContracts::class)
+fun String?.isNotNullOrEmpty(): Boolean {
+    contract {
+        returns(true) implies (this@isNotNullOrEmpty != null)
+    }
+
+    return !isNullOrEmpty()
+}
 /**
  * Checks if the nullable Boolean is true.
  *
@@ -359,3 +371,13 @@ val Boolean?.isFalseOrNull: Boolean
  */
 val Boolean?.isNull: Boolean
     get() = this == null
+
+
+@OptIn(ExperimentalContracts::class)
+fun <T> List<T>?.isNotNullOrEmpty(): Boolean {
+    contract {
+        returns(true) implies (this@isNotNullOrEmpty != null)
+    }
+
+    return !isNullOrEmpty()
+}

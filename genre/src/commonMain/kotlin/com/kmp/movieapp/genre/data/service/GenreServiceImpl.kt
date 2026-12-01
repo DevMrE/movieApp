@@ -3,7 +3,7 @@ package com.kmp.movieapp.genre.data.service
 import com.kmp.movieapp.core.network.http.HandleError
 import com.kmp.movieapp.core.network.model.ApiError
 import com.kmp.movieapp.core.network.util.Result
-import com.kmp.movieapp.core.util.boolean.isFalse
+import com.kmp.movieapp.core.util.boolean.isNotNullOrEmpty
 import com.kmp.movieapp.core.util.logger.logE
 import com.kmp.movieapp.core.util.try_catch.handler
 import com.kmp.movieapp.core.util.try_catch.multiCatch
@@ -24,10 +24,10 @@ internal class GenreServiceImpl(
         multiCatch(
             tryBlock = {
                 val response = httpClient.get(resource = GenreRequestDto(pathType = type))
-                val genres = response.body<GenreResponseDto>().genres
-                if (genres.isEmpty().isFalse) {
-                    Result.Success(response.body<GenreResponseDto>().genres)
-                } else Result.Failure(message = "Something went wrong, response was successful but response is empty.")
+                val genresResponse = checkNotNull(response.body<GenreResponseDto>())
+                val genres = checkNotNull(genresResponse.genres)
+                if (genres.isNotNullOrEmpty()) Result.Success(genres)
+                else Result.Failure(message = "Something went wrong, response was successful but response is empty.")
             },
             handler<ResponseException, Result<List<GenreDto>, ApiError>> { e ->
                 HandleError.getResultForHttpStatus(e.response.status)

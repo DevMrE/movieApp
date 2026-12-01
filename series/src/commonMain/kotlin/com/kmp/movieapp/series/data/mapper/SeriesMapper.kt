@@ -3,6 +3,7 @@ package com.kmp.movieapp.series.data.mapper
 import com.kmp.movieapp.core.network.url.UrlHelper
 import com.kmp.movieapp.series.data.model.response.series_detail.SeriesResponse
 import com.kmp.movieapp.series.domain.model.Series
+import com.kmp.movieapp.series.domain.model.SeriesGenre
 
 fun List<SeriesResponse>.toSeriesList() = map {
     it.toSeries()
@@ -14,5 +15,11 @@ fun SeriesResponse.toSeries() = Series(
     overview = "$overview",
     posterPath = "${UrlHelper.IMAGE_BASE_URL}$posterPath",
     backdropPath = "${UrlHelper.IMAGE_BASE_URL}$backdropPath",
+    genres = genres?.map { genre ->
+        SeriesGenre(
+            id = genre.id ?: 0,
+            name = "${genre.name}"
+        )
+    },
     voteAverage = voteAverage ?: 0.0
 )

@@ -12,13 +12,13 @@ data class SeriesResponse(
     @SerialName("backdrop_path")
     val backdropPath: String? = null,
     @SerialName("created_by")
-    val createdBy: List<CreatedByDto?>? = null,
+    val createdBy: List<CreatedByDto>? = null,
     @SerialName("episode_run_time")
-    val episodeRunTime: List<Int?>? = null,
+    val episodeRunTime: List<Int>? = null,
     @SerialName("first_air_date")
     val firstAirDate: String? = null,
     @SerialName("genres")
-    val genres: List<GenreDto?>? = null,
+    val genres: List<GenreDto>? = null,
     @SerialName("homepage")
     val homepage: String? = null,
     @SerialName("id")
@@ -26,7 +26,7 @@ data class SeriesResponse(
     @SerialName("in_production")
     val inProduction: Boolean? = null,
     @SerialName("languages")
-    val languages: List<String?>? = null,
+    val languages: List<String>? = null,
     @SerialName("last_air_date")
     val lastAirDate: String? = null,
     @SerialName("last_episode_to_air")
@@ -34,7 +34,7 @@ data class SeriesResponse(
     @SerialName("name")
     val name: String? = null,
     @SerialName("networks")
-    val networks: List<NetworkDto?>? = null,
+    val networks: List<NetworkDto>? = null,
     @SerialName("next_episode_to_air")
     val nextEpisodeToAir: EpisodeToAirDto? = null,
     @SerialName("number_of_episodes")
@@ -42,7 +42,7 @@ data class SeriesResponse(
     @SerialName("number_of_seasons")
     val numberOfSeasons: Int? = null,
     @SerialName("origin_country")
-    val originCountry: List<String?>? = null,
+    val originCountry: List<String>? = null,
     @SerialName("original_language")
     val originalLanguage: String? = null,
     @SerialName("original_name")
@@ -54,13 +54,13 @@ data class SeriesResponse(
     @SerialName("poster_path")
     val posterPath: String? = null,
     @SerialName("production_companies")
-    val productionCompanies: List<ProductionCompanyDto?>? = null,
+    val productionCompanies: List<ProductionCompanyDto>? = null,
     @SerialName("production_countries")
-    val productionCountries: List<ProductionCountryDto?>? = null,
+    val productionCountries: List<ProductionCountryDto>? = null,
     @SerialName("seasons")
     val seasons: List<SeasonDto?>? = null,
     @SerialName("spoken_languages")
-    val spokenLanguages: List<SpokenLanguageDto?>? = null,
+    val spokenLanguages: List<SpokenLanguageDto>? = null,
     @SerialName("status")
     val status: String? = null,
     @SerialName("tagline")
@@ -71,4 +71,4 @@ data class SeriesResponse(
     val voteAverage: Double? = null,
     @SerialName("vote_count")
     val voteCount: Int? = null
-): Dto
+) : Dto

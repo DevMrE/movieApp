@@ -1,6 +1,6 @@
 package com.kmp.movieapp.content_detail.presentation.model
 
-import com.kmp.movieapp.content_detail.domain.model.ContentDetailGenre
+import com.kmp.movieapp.content_detail.presentation.UiGenre
 
 internal data class UiContentDetail(
     val title: String,
@@ -9,5 +9,5 @@ internal data class UiContentDetail(
     val videoThumbnail: String,
     val releaseDate: String?,
     val runtime: Int?,
-    val genres: List<ContentDetailGenre>?,
+    val genres: List<UiGenre>?,
 )

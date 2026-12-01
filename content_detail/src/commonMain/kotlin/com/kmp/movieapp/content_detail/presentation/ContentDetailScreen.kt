@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
-import com.kmp.movieapp.content_detail.domain.model.ContentDetailGenre
 import com.kmp.movieapp.content_detail.presentation.component.synopsis.Synopsis
 import com.kmp.movieapp.content_detail.presentation.component.title.ContentImage
 import com.kmp.movieapp.content_detail.presentation.component.title.TitleWithMetaInfos
@@ -30,9 +29,9 @@ import com.kmp.movieapp.content_detail.presentation.model.UiContentDetail
 import com.kmp.movieapp.core.ui.theme.AppTheme
 import com.kmp.movieapp.core.ui.theme.material.padding
 import com.kmp.movieapp.core.ui.theme.vynoraColors
+import com.kmp.movieapp.core.util.boolean.isNotNullOrEmpty
 import com.kmp.movieapp.core.util.koin.koinComposableViewModel
 import com.kmp.movieapp.core.util.mediaCategory.MediaCategory
-import com.kmp.movieapp.core.util.string.isNotNullOrEmpty
 import com.kmpalette.extensions.network.rememberNetworkDominantColorState
 import io.ktor.http.Url
 import org.koin.core.parameter.parametersOf
@@ -76,6 +75,7 @@ fun ContentDetailScreen(
             metaInfo = detail.toMetaInfoString(),
             posterPath = detail.posterPath,
             plot = detail.description,
+            genreList = detail.genres,
             onBackClicked = onBackClicked
         )
     }
@@ -87,6 +87,7 @@ private fun ContentDetail(
     metaInfo: AnnotatedString,
     posterPath: String,
     plot: String?,
+    genreList: List<UiGenre>?,
     onBackClicked: () -> Unit
 ) {
     var isLoading by remember { mutableStateOf(false) }
@@ -159,15 +160,9 @@ private fun ContentDetailScreenPreview() {
             releaseDate = "2026-11-11",
             runtime = 13232,
             genres = listOf(
-                ContentDetailGenre(
-                    name = "Thriller"
-                ),
-                ContentDetailGenre(
-                    name = "Action"
-                ),
-                ContentDetailGenre(
-                    name = "SC-FI"
-                ),
+                "Thriller",
+                "Action",
+                "SC-FI",
             )
         )
 
@@ -176,6 +171,7 @@ private fun ContentDetailScreenPreview() {
             metaInfo = detail.toMetaInfoString(),
             posterPath = detail.posterPath,
             plot = detail.description,
+            genreList = detail.genres,
             onBackClicked = {}
         )
     }

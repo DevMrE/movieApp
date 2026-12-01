@@ -4,6 +4,6 @@ internal data class ContentDetail(
     val info: ContentInfo,
     val images: ContentImages? = null,
     val metadata: ContentMetaData? = null,
-    val statistics: ContentStatistics = ContentStatistics(),
+    val statistics: ContentStatistics? = null,
     val video: Video? = null,
 )

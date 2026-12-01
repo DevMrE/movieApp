@@ -46,8 +46,8 @@ internal class MovieApiServiceImpl(
         multiCatch(
             tryBlock = {
                 val response = httpClient.get(resource = MovieRequest(movieId = movieId))
-
-                Result.Success(response.body())
+                val movie = checkNotNull(response.body<MovieResponse>())
+                Result.Success(movie)
             },
             handler<ResponseException, Result<MovieResponse, ApiError>> { e ->
                 HandleError.getResultForHttpStatus(e.response.status)
@@ -62,8 +62,8 @@ internal class MovieApiServiceImpl(
         multiCatch(
             tryBlock = {
                 val response = httpClient.get(resource = FilterMoviesRequest(page = page))
-
-                Result.Success(response.body<List<FilterMovieResponse>>())
+                val movieList = checkNotNull(response.body<List<FilterMovieResponse>>())
+                Result.Success(movieList)
             },
             handler<ResponseException, Result<List<FilterMovieResponse>, ApiError>> { e ->
                 HandleError.getResultForHttpStatus(e.response.status)

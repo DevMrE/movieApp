@@ -12,6 +12,6 @@ val movieModule = module {
     }
 
     single<MovieRepository> {
-        MovieRepositoryImpl(get(), get())
+        MovieRepositoryImpl(get())
     }
 }

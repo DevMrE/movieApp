@@ -4,5 +4,5 @@ internal data class ContentMetaData(
     val adult: Boolean = false,
     val runtime: Int? = null,
     val releaseDate: String? = null,
-    val genres: List<ContentDetailGenre> = emptyList(),
+    val genres: List<String>? = null,
 )
